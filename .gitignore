@@ -1,0 +1,5 @@
+entrega/*
+!entrega/.gitkeep
+~$*.docx
+*.bkp
+.$*.drawio.bkp
