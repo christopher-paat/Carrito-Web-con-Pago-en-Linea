@@ -2,8 +2,8 @@
 
 | Interesado | Necesidad o preocupación | Pregunta arquitectónica | Vista o información requerida |
 |------------|--------------------------|-------------------------|-------------------------------|
-| Persona compradora | | | |
-| Administración de catálogo | | | |
-| Área comercial | | | |
-| Tesorería | | | |
-| Soporte y seguridad | | | |
+| Persona compradora | Pagar el precio que vio, sin cobros duplicados, y recibir su comprobante | ¿Cómo se garantiza que el total pagado coincide con el mostrado y que un pago no se registra dos veces? | [Flujo crítico](08-flujo-critico.md); [ADR-02](09-decisiones/ADR-02-confirmacion-asincrona-idempotente.md) y [ADR-03](09-decisiones/ADR-03-congelar-precio-y-reservar-inventario.md); [escenario de Consistencia](04-atributos-de-calidad.md) |
+| Administración de catálogo | Que los cambios de precio y productos se reflejen sin afectar órdenes ya generadas | ¿Qué componente es dueño del precio y en qué momento se congela para una orden? | [Vista de módulos](05-vistas/05.2-modulos.md); [catálogo de C2 y C5](06-catalogo-componentes.md); [ADR-03](09-decisiones/ADR-03-congelar-precio-y-reservar-inventario.md) |
+| Área comercial | Que el portal esté disponible y que una falla del pago no detenga la consulta y el carrito | ¿Qué partes siguen operando si el Motor de Pagos no responde? | [Vista de componentes y conectores](05-vistas/05.3-componentes-conectores.md); [vista de despliegue](05-vistas/05.4-despliegue.md); [escenario de Disponibilidad](04-atributos-de-calidad.md) |
+| Tesorería | Que cada orden pagada corresponda a un cobro confirmado por el proveedor financiero | ¿Cómo se confirma un pago y cómo se vincula la orden con la operación del Motor de Pagos y la factura? | [Interfaz *Webhook de Confirmación de Pago*](07-interfaces.md); [catálogo de C6 y C7](06-catalogo-componentes.md); [vista de contexto](05-vistas/05.1-contexto.md) |
+| Soporte y seguridad | Proteger datos de pago y personales, y rastrear el estado de cada orden ante aclaraciones | ¿Dónde se procesan los datos de pago, cómo se validan las notificaciones externas y qué zonas de red separan los componentes? | [Vista de despliegue](05-vistas/05.4-despliegue.md); [ADR-01](09-decisiones/ADR-01-checkout-alojado.md); [interfaces](07-interfaces.md); [matriz de riesgos](11-riesgos.md) |
