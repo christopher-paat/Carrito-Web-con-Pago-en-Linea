@@ -3,7 +3,7 @@
 
 # Glosario y ficha de delimitación
 
-> Estado: **BORRADOR**. Congelar el día 1 (fecha: ____ / aprobado por: ____).
+> Estado: **APROBADO Y CONGELADO** (fecha: 01/12/2026 / aprobado por: christopher-paat).
 
 ## Funciones principales (máx. 5)
 
@@ -51,14 +51,14 @@
 
 | ID | Decisión |
 |----|----------|
-| ADR-01 | Checkout alojado por la pasarela |
-| ADR-02 | Confirmación asíncrona idempotente |
-| ADR-03 | Congelar precio y reservar inventario |
+| [ADR-01](09-decisiones/ADR-01-checkout-alojado.md) | Checkout alojado por la pasarela |
+| [ADR-02](09-decisiones/ADR-02-confirmacion-asincrona-idempotente.md) | Confirmación asíncrona idempotente |
+| [ADR-03](09-decisiones/ADR-03-congelar-precio-y-reservar-inventario.md) | Congelar precio y reservar inventario |
 
 ## Flujo crítico y riesgo principal
 
-- **Flujo crítico:** Checkout de extremo a extremo.
-- **Riesgo principal (R1):** Inconsistencia de precio, disponibilidad o estado del pago entre carrito, orden y proveedor financiero.
+- **[Flujo crítico](08-flujo-critico.md):** Checkout de extremo a extremo.
+- **[Riesgo principal (R1)](11-riesgos.md):** Inconsistencia de precio, disponibilidad o estado del pago entre carrito, orden y proveedor financiero.
 
 ## Términos
 
