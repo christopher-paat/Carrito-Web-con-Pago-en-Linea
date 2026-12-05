@@ -4,7 +4,7 @@
 **Actividad:** Actividad Final de Arquitecturas de Software. Valor: 35 puntos. Duración: una semana y media.
 **Entregables:** Documento `.docx` (12 a 20 páginas) + 5 diagramas `.drawio` editables + `.zip` con los editables.
 
-> **Enfoque:** cada sección del DOCX se escribe primero en **Markdown**, en un archivo por sección y versionado en Git. Al final se ensambla en DOCX con Pandoc. Así el equipo trabaja en paralelo, revisa los cambios con *diffs* y mantiene **una sola fuente de terminología**.
+> **Enfoque:** cada sección del documento se escribe en **Markdown**, en un archivo por sección y versionado en Git. Al final se genera el PDF con **pdu**, que también exporta los diagramas `.drawio`. Así el equipo trabaja en paralelo, revisa los cambios con *diffs* y mantiene **una sola fuente de terminología**.
 
 ---
 
@@ -42,14 +42,14 @@ La capacidad de **explicar y justificar** una arquitectura de forma coherente y 
 |----------|----:|-------------------------------|
 | Contexto, alcance e interesados | 2 | `02`, `03` |
 | Atributos y escenarios de calidad | 3 | `04` |
-| Vista de contexto | 4 | `05-vistas/05.1` + `contexto.drawio` |
-| Vista de módulos | 5 | `05-vistas/05.2` + `modulos.drawio` |
-| Componentes y conectores | 5 | `05-vistas/05.3` + `componentes-conectores.drawio` |
-| Vista de despliegue | 4 | `05-vistas/05.4` + `despliegue.drawio` |
-| Catálogo e interfaces | 4 | `06`, `07` |
-| Flujo crítico | 2 | `08` + `flujo-critico.drawio` |
-| Decisiones y variabilidad | 3 | `09-decisiones/`, `10` |
-| Riesgos, coherencia y calidad documental | 3 | `11` + revisión cruzada (§6 de este plan) |
+| Vista de contexto | 4 | `05` + `01-contexto.drawio` |
+| Vista de módulos | 5 | `06` + `02-modulos.drawio` |
+| Componentes y conectores | 5 | `07` + `03-componentes-conectores.drawio` |
+| Vista de despliegue | 4 | `08` + `04-despliegue.drawio` |
+| Catálogo e interfaces | 4 | `09`, `10` |
+| Flujo crítico | 2 | `11` + `05-flujo-critico.drawio` |
+| Decisiones y variabilidad | 3 | `12`–`14`, `15` |
+| Riesgos, coherencia y calidad documental | 3 | `16` + revisión cruzada (§6 de este plan) |
 
 > Las **vistas de módulos y de componentes y conectores suman 10 de 35 puntos**. Conviene dedicarles más tiempo y revisión.
 
@@ -57,61 +57,59 @@ La capacidad de **explicar y justificar** una arquitectura de forma coherente y 
 
 ## 2. Propuesta de organización de carpetas
 
-La estructura es **simple** (pocos niveles) y **efectiva**: la numeración sigue el orden del DOCX, las fuentes están separadas de los productos exportados y hay un único glosario como fuente de verdad.
+La estructura sigue la convención de **pdu** (Procesador Universal de Documentos): cada subcarpeta de `docs/markdown/` genera un PDF, sus `.md` se concatenan en orden alfabético (con salto de página entre archivos) y los diagramas `.drawio` viven en `docs/diagramas/`, desde donde pdu los exporta al generar el documento. Hay un único glosario como fuente de verdad.
 
 ```
 Carrito-Web-con-Pago-en-Linea/
-├── README.md                          # Qué es el repo, cómo generar el DOCX
+├── README.md                          # Qué es el repo, cómo generar el PDF
 ├── PLAN_DE_IMPLEMENTACION.md          # Este documento
 │
-├── docs/                              # Contenido del DOCX en Markdown (orden = numeración)
-│   ├── 00-glosario.md                 # Fuente de verdad: 7 componentes, 5 externos, términos
-│   ├── 01-introduccion.md             # §7.2
-│   ├── 02-contexto-y-alcance.md       # §7.3 (incluye "fuera de alcance")
-│   ├── 03-interesados.md              # §7.4 (plantilla 8.1)
-│   ├── 04-atributos-de-calidad.md     # §7.5 (plantilla 8.2)
-│   ├── 05-vistas/
-│   │   ├── 05.1-contexto.md           # §7.6
-│   │   ├── 05.2-modulos.md            # §7.7
-│   │   ├── 05.3-componentes-conectores.md  # §7.8
-│   │   └── 05.4-despliegue.md         # §7.9
-│   ├── 06-catalogo-componentes.md     # §7.10 (7 fichas, plantilla 8.3)
-│   ├── 07-interfaces.md               # §7.11 (≥2 fichas, plantilla 8.4)
-│   ├── 08-flujo-critico.md            # §7.12
-│   ├── 09-decisiones/                 # §7.13 (plantilla 8.5), un ADR por archivo
-│   │   ├── ADR-01-checkout-alojado.md
-│   │   ├── ADR-02-confirmacion-asincrona-idempotente.md
-│   │   └── ADR-03-congelar-precio-y-reservar-inventario.md
-│   ├── 10-variabilidad.md             # §7.14
-│   ├── 11-riesgos.md                  # §7.15 (plantilla 8.6)
-│   ├── 12-arquitectura-prescriptiva.md # §7.16
-│   ├── 13-conclusiones.md             # §7.17
-│   └── 14-referencias-y-anexos.md     # §7.18
-│
-├── diagramas/
-│   ├── fuentes/                       # Editables .drawio (van al .zip)
+├── docs/
+│   ├── diagramas/                     # Editables .drawio (pdu los exporta; van al .zip)
 │   │   ├── 01-contexto.drawio
 │   │   ├── 02-modulos.drawio
 │   │   ├── 03-componentes-conectores.drawio
 │   │   ├── 04-despliegue.drawio
 │   │   └── 05-flujo-critico.drawio
-│   └── exportados/                    # PNG/SVG que se insertan en el DOCX
-│       └── (mismos nombres .png)
+│   │
+│   ├── markdown/
+│   │   └── 01_Documento_de_Arquitectura_de_Software/   # -> 01_Documento_de_Arquitectura_de_Software.pdf
+│   │       ├── 00_portada.md                           # §7.1 (y estilos del PDF)
+│   │       ├── 01_introduccion.md                      # §7.2
+│   │       ├── 02_contexto_y_alcance.md                # §7.3 (incluye "fuera de alcance")
+│   │       ├── 03_interesados.md                       # §7.4 (plantilla 8.1)
+│   │       ├── 04_atributos_de_calidad.md              # §7.5 (plantilla 8.2)
+│   │       ├── 05_vista_de_contexto.md                 # §7.6
+│   │       ├── 06_vista_de_modulos.md                  # §7.7
+│   │       ├── 07_vista_de_componentes_y_conectores.md # §7.8
+│   │       ├── 08_vista_de_despliegue.md               # §7.9
+│   │       ├── 09_catalogo_de_componentes.md           # §7.10 (7 fichas, plantilla 8.3)
+│   │       ├── 10_interfaces.md                        # §7.11 (≥2 fichas, plantilla 8.4)
+│   │       ├── 11_flujo_critico.md                     # §7.12
+│   │       ├── 12_adr_01_checkout_alojado.md           # §7.13 (plantilla 8.5), un ADR por archivo
+│   │       ├── 13_adr_02_confirmacion_asincrona_idempotente.md
+│   │       ├── 14_adr_03_congelar_precio_y_reservar_inventario.md
+│   │       ├── 15_variabilidad.md                      # §7.14
+│   │       ├── 16_riesgos.md                           # §7.15 (plantilla 8.6)
+│   │       ├── 17_arquitectura_prescriptiva.md         # §7.16
+│   │       ├── 18_conclusiones.md                      # §7.17
+│   │       └── 19_referencias_y_anexos.md              # §7.18
+│   │
+│   └── extras/
+│       └── glosario.md                # Fuente de verdad: 7 componentes, 5 externos, términos (no va al PDF)
 │
-├── plantilla/
-│   ├── portada.md                     # §7.1 (metadatos: equipo, docente, fecha)
-│   └── reference.docx                 # Estilos Word para Pandoc (fuentes, títulos, tablas)
-│
-└── entrega/                           # Solo productos finales (se puede ignorar en git)
-    ├── Equipo##_CarritoWebPagoEnLinea_ProyectoFinal.docx
+├── out/                               # Salida de pdu: PDF y diagramas exportados (versionada)
+└── entrega/                           # Productos finales: PDF y ZIP (ignorados por git)
+    ├── Equipo##_CarritoWebPagoEnLinea_ProyectoFinal.pdf
     └── Equipo##_Diagramas.zip
 ```
 
 **Convenciones**
-- Archivos en `kebab-case`, sin acentos ni espacios, con prefijo numérico para que se ordenen solos.
-- El PNG exportado se llama igual que su `.drawio`. Así siempre se sabe cuál corresponde a cuál.
-- Los nombres de componentes y sistemas externos se copian **solo** de `00-glosario.md`. Si cambia un nombre, se cambia ahí primero y luego en todo el repositorio (buscar y reemplazar).
-- `entrega/` se regenera; no se edita a mano.
+- Archivos del documento con prefijo `NN_` y en `snake_case`, sin acentos ni espacios: el orden alfabético es el orden del PDF. Si se agrega una sección en medio, se renumeran las siguientes.
+- Los diagramas se referencian solo por nombre, `![Vista de contexto](01-contexto.drawio)`, y cada uno va en su propia hoja (horizontal para los anchos). pdu exporta solo la primera página del `.drawio`.
+- Los enlaces entre `.md` no se usan dentro del documento: al concatenarse en un PDF dejan de funcionar. Las referencias cruzadas se escriben como texto (ADR-01, I1, R1…).
+- Los nombres de componentes y sistemas externos se copian **solo** de `docs/extras/glosario.md`. Si cambia un nombre, se cambia ahí primero y luego en todo el repositorio (buscar y reemplazar).
+- `out/` (versionada) y `entrega/` se regeneran con pdu; no se editan a mano.
 
 ---
 
@@ -181,25 +179,25 @@ El trabajo se organiza por **puntos**. Un punto se cierra cuando cumple su crite
 
 | Punto | Actividad | Archivos producidos | Criterio de terminado |
 |-------|-----------|---------------------|-----------------------|
-| **1** | Delimitación: estructura de carpetas, glosario, contexto y alcance, portada | `00-glosario.md`, `02-contexto-y-alcance.md`, `plantilla/portada.md` | Glosario aprobado y congelado: 5 funciones, 7 componentes, 5 externos, 3 atributos, 3 decisiones, 1 flujo crítico y 1 riesgo principal. |
-| **2** | Introducción, interesados, atributos y escenarios, vista de contexto | `01`, `03`, `04`, `05.1`, `01-contexto.drawio` | ≥5 interesados con pregunta arquitectónica. 3 escenarios medibles. Contexto con 5 externos y relaciones etiquetadas. |
-| **3** | Vista de módulos y vista de componentes y conectores. Catálogo preliminar. | `05.2`, `05.3`, `06` (borrador), `02-modulos.drawio`, `03-componentes-conectores.drawio` | Exactamente 7 componentes. Dependencias permitidas explícitas. Comunicación síncrona y asíncrona distinguida en la leyenda. |
-| **4** | Despliegue, interfaces y flujo crítico | `05.4`, `07`, `08`, `04-despliegue.drawio`, `05-flujo-critico.drawio` | Nodos, zonas (DMZ, red privada) y ambientes. 2 interfaces completas (por ejemplo, *API Iniciar Pago* y *Webhook de Confirmación*). Flujo con errores. |
-| **5** | Decisiones, variabilidad y riesgos | `09-decisiones/ADR-01..03`, `10`, `11` | Cada ADR enlaza un atributo y un escenario. Matriz de riesgos con probabilidad, impacto y tratamiento. |
-| **6** | Integración: completar el catálogo, sección 12, conclusiones y referencias. Exportar los PNG. | `06` (final), `12`, `13`, `14`, `diagramas/exportados/*` | El documento se ensambla sin huecos. |
-| **7** | Revisión cruzada, generación del DOCX y del ZIP, entrega | `entrega/*.docx`, `entrega/*.zip` | Lista de verificación §13 al 100 %. |
+| **1** | Delimitación: estructura de carpetas, glosario, contexto y alcance, portada | `extras/glosario.md`, `02_contexto_y_alcance.md`, `00_portada.md` | Glosario aprobado y congelado: 5 funciones, 7 componentes, 5 externos, 3 atributos, 3 decisiones, 1 flujo crítico y 1 riesgo principal. |
+| **2** | Introducción, interesados, atributos y escenarios, vista de contexto | `01`, `03`, `04`, `05`, `01-contexto.drawio` | ≥5 interesados con pregunta arquitectónica. 3 escenarios medibles. Contexto con 5 externos y relaciones etiquetadas. |
+| **3** | Vista de módulos y vista de componentes y conectores. Catálogo preliminar. | `06`, `07`, `09` (borrador), `02-modulos.drawio`, `03-componentes-conectores.drawio` | Exactamente 7 componentes. Dependencias permitidas explícitas. Comunicación síncrona y asíncrona distinguida en la leyenda. |
+| **4** | Despliegue, interfaces y flujo crítico | `08`, `10`, `11`, `04-despliegue.drawio`, `05-flujo-critico.drawio` | Nodos, zonas (DMZ, red privada) y ambientes. 2 interfaces completas (por ejemplo, *API Iniciar Pago* y *Webhook de Confirmación*). Flujo con errores. |
+| **5** | Decisiones, variabilidad y riesgos | `12`–`14` (ADR-01..03), `15`, `16` | Cada ADR enlaza un atributo y un escenario. Matriz de riesgos con probabilidad, impacto y tratamiento. |
+| **6** | Integración: completar el catálogo, sección 12, conclusiones y referencias. Revisar el PDF generado. | `09` (final), `17`, `18`, `19` | El documento se ensambla sin huecos. |
+| **7** | Revisión cruzada, generación del PDF y del ZIP, entrega | `entrega/*.pdf`, `entrega/*.zip` | Lista de verificación §13 al 100 %. |
 
 ---
 
 ## 5. Contenido mínimo por archivo (plantillas)
 
-Cada archivo `docs/*.md` debe responder a lo que pide su sección de la guía:
+Cada archivo de `docs/markdown/01_Documento_de_Arquitectura_de_Software/` debe responder a lo que pide su sección de la guía:
 
-- **Vistas (`05-vistas/*`):** título, **propósito**, diagrama (`![...](../../diagramas/exportados/XX.png)`, ruta relativa al archivo), **leyenda**, descripción de los elementos y las relaciones, y la decisión o atributo que la vista evidencia.
-- **Catálogo (`06`):** 7 fichas con los campos Nombre, Tipo, Responsabilidad, Interfaces, Información manejada, Dependencias, Restricciones y Atributo favorecido.
-- **Interfaces (`07`):** Nombre y propósito, Proveedor, Consumidor, Entradas, Resultado, Protocolo, Validaciones, Errores y Seguridad.
-- **ADR (`09-decisiones/*`):** Contexto, Alternativas, Decisión, Justificación, Consecuencias positivas, Riesgos o desventajas y Atributos afectados.
-- **Riesgos (`11`):** tabla con Riesgo, Probabilidad, Impacto, Elemento afectado y Tratamiento.
+- **Vistas (`05`–`08`):** título, **propósito**, diagrama en hoja propia (`![...](XX.drawio)`, solo el nombre del archivo de `docs/diagramas/`), **leyenda**, descripción de los elementos y las relaciones, y la decisión o atributo que la vista evidencia.
+- **Catálogo (`09`):** 7 fichas con los campos Nombre, Tipo, Responsabilidad, Interfaces, Información manejada, Dependencias, Restricciones y Atributo favorecido.
+- **Interfaces (`10`):** Nombre y propósito, Proveedor, Consumidor, Entradas, Resultado, Protocolo, Validaciones, Errores y Seguridad.
+- **ADR (`12`–`14`):** Contexto, Alternativas, Decisión, Justificación, Consecuencias positivas, Riesgos o desventajas y Atributos afectados.
+- **Riesgos (`16`):** tabla con Riesgo, Probabilidad, Impacto, Elemento afectado y Tratamiento.
 
 ---
 
@@ -207,7 +205,7 @@ Cada archivo `docs/*.md` debe responder a lo que pide su sección de la guía:
 
 La guía exige que todo sea coherente y trazable. Para lograrlo:
 
-1. **Matriz de trazabilidad** (anexo en `14-referencias-y-anexos.md`):
+1. **Matriz de trazabilidad** (anexo en `19_referencias_y_anexos.md`):
 
    | Atributo | Escenario | ADR | Componentes | Riesgo | Evidencia (vista o flujo) |
    |----------|-----------|-----|-------------|--------|---------------------------|
@@ -220,7 +218,7 @@ La guía exige que todo sea coherente y trazable. Para lograrlo:
    for c in "Portal Web" "Servicio de Catálogo" "Servicio de Carrito" \
             "Servicio de Cálculo de Totales" "Servicio de Órdenes" \
             "Servicio de Pagos" "Servicio de Comprobantes"; do
-     echo "$c: $(grep -rl "$c" docs | wc -l) archivos"; done
+     echo "$c: $(grep -rl "$c" docs/markdown docs/diagramas | wc -l) archivos"; done
    ```
    Además, hay que revisar a mano que los `.drawio` usen las mismas etiquetas.
 
@@ -228,30 +226,26 @@ La guía exige que todo sea coherente y trazable. Para lograrlo:
 
 ---
 
-## 7. Ensamblado del DOCX y del ZIP
+## 7. Generación del PDF y del ZIP
 
 ```bash
-# 1) Exportar diagramas (Draw.io Desktop CLI)
-for f in diagramas/fuentes/*.drawio; do
-  "$LOCALAPPDATA/Programs/draw.io/draw.io.exe" -x -f png -s 2 -b 20 \
-    -o "diagramas/exportados/$(basename "${f%.drawio}").png" "$f"
-done
+source ~/.venv/bin/activate
 
-# 2) Generar DOCX con estilos del reference.docx e índice automático
-#    (se ejecuta desde la raíz; 00-glosario.md NO se incluye; las imágenes son
-#    relativas a cada archivo, por eso --resource-path incluye docs y docs/05-vistas;
-#    en Windows el separador es ";")
-pandoc plantilla/portada.md docs/0[1-4]*.md docs/05-vistas/*.md docs/06*.md docs/07*.md \
-       docs/08*.md docs/09-decisiones/*.md docs/1*.md \
-       --reference-doc=plantilla/reference.docx --toc \
-       --resource-path=".;docs;docs/05-vistas" \
-       -o entrega/Equipo##_CarritoWebPagoEnLinea_ProyectoFinal.docx
+# 1) Todo: exporta los .drawio (draw.io Desktop) y genera el PDF -> ./out
+pdu docs
+
+#    o solo el documento (los diagramas referenciados se exportan al generarlo)
+pdu markdown docs/markdown/01_Documento_de_Arquitectura_de_Software
+
+# 2) Copiar el PDF a entrega/ con el nombre final
+cp out/01_Documento_de_Arquitectura_de_Software.pdf \
+   entrega/Equipo##_CarritoWebPagoEnLinea_ProyectoFinal.pdf
 
 # 3) Comprimir editables
-cd diagramas/fuentes && zip ../../entrega/Equipo##_Diagramas.zip *.drawio
+cd docs/diagramas && zip ../../entrega/Equipo##_Diagramas.zip *.drawio
 ```
 
-Después de generarlo, se abre el DOCX en Word para ajustar la portada, los saltos de página y el tamaño de las imágenes, y para confirmar que tiene entre **12 y 20 páginas** sin contar portada, índice, referencias ni anexos.
+Después de generarlo, se revisa el PDF para confirmar los saltos de página, que cada diagrama sea legible en su hoja y que tenga entre **12 y 20 páginas** sin contar portada, índice, referencias ni anexos. pdu no genera índice automático; si se requiere, se agrega a mano en `00_portada.md` tras un salto de página.
 
 ---
 
@@ -270,6 +264,6 @@ Después de generarlo, se abre el DOCX en Word para ajustar la portada, los salt
 - [ ] ≥ 1 punto de variación.
 - [ ] 1 riesgo principal y 2 adicionales.
 - [ ] Arquitectura declarada como prescriptiva (sistema nuevo).
-- [ ] Los `.drawio` son editables y coinciden con el DOCX.
+- [ ] Los `.drawio` son editables y coinciden con el PDF.
 - [ ] Sin datos personales ni financieros reales (usar datos ficticios en los ejemplos de interfaces).
 - [ ] Fuentes referenciadas y revisión del equipo completada.
